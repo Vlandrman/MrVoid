@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MrVoid</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&amp;display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .galaxy-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://z-cdn-media.chatglm.cn/files/a395a7da-6e4c-4ae0-ad0f-01f9462f1ad1.jpg?auth_key=1865396556-d5fa9ae418f84748927684a512641cdf-0-dcfc644e53b757b64aee1d8a8f50bb63');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 20, 0.6);
+            z-index: -1;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 720px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            z-index: 1;
+        }
+        
+        .black-hole-container {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 50px rgba(255, 100, 50, 0.7), 
+                        0 0 100px rgba(255, 50, 50, 0.4);
+            animation: pulse 4s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .black-hole {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .title {
+            font-size: 72px;
+            font-weight: 900;
+            text-align: center;
+            background: linear-gradient(45deg, #9d50bb, #6e48aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(157, 80, 187, 0.5);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+        
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .youtube-button {
+            background: linear-gradient(45deg, #ff0000, #cc0000);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+        
+        .youtube-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.5);
+        }
+        
+        .telegram-section {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .telegram-title {
+            text-align: center;
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ddd;
+        }
+        
+        .telegram-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .telegram-button {
+            background: linear-gradient(45deg, #0088cc, #006699);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.3);
+        }
+        
+        .telegram-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 136, 204, 0.5);
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            transition: bottom 0.5s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="galaxy-background"></div>
+    <div class="overlay"></div>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="black-hole-container">
+            <img src="https://z-cdn-media.chatglm.cn/files/46d8b07c-a761-41b8-bb30-8e2866220dc0.jpg?auth_key=1865396556-a277178c7bf047a08f7f9a88e2ea56b6-0-3355af4e6be6d8fe1cd66caf4062fcff" alt="Black Hole" class="black-hole">
+        </div>
+        
+        <h1 class="title">MrVoid</h1>
+        <p class="subtitle"><br></p>
+        
+        <div class="button-container">
+            <button class="youtube-button" id="youtube-btn">
+                <i class="material-icons">play_circle_filled</i>
+                قناتي على يوتيوب
+            </button>
+            
+            <div class="telegram-section">
+                <h2 class="telegram-title">قنواتي على تيليجرام</h2>
+                <div class="telegram-buttons">
+                    <button class="telegram-button" id="telegram-main">
+                        <i class="material-icons">send</i>
+                        قناتي الأساسية
+                    </button>
+                    <button class="telegram-button" id="telegram-java">
+                        <i class="material-icons">videogame_asset</i>
+                        ماين كرافت الجافا
+                    </button>
+                    <button class="telegram-button" id="telegram-bedrock">
+                        <i class="material-icons">sports_esports</i>
+                        ماين كرافت البيدروك
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">تم نسخ الرابط بنجاح!</div>
+    
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+        
+        // Notification
+        const notification = document.getElementById('notification');
+        
+        function showNotification(message) {
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showNotification('تم نسخ الرابط بنجاح!');
+        }
+        
+        // YouTube button
+        document.getElementById('youtube-btn').addEventListener('click', function() {
+            const youtubeUrl = 'https://youtube.com/@mstrvoid?si=h25qLwEAyzTj3Lct';
+            copyToClipboard(youtubeUrl);
+            setTimeout(() => {
+                window.open(youtubeUrl, '_blank');
+            }, 1000);
+        });
+        
+        // Telegram buttons
+        document.getElementById('telegram-main').addEventListener('click', function() {
+            window.open('https://t.me/MrVoidYouTuber', '_blank');
+        });
+        
+        document.getElementById('telegram-java').addEventListener('click', function() {
+            window.open('https://t.me/Minecraft_Java_MrVoid', '_blank');
+        });
+        
+        document.getElementById('telegram-bedrock').addEventListener('click', function() {
+            window.open('https://t.me/Minecraft_Bedrock_MrVoid', '_blank');
+        });
+    </script>
+
+</body></html>
